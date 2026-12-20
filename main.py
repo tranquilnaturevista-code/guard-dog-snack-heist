@@ -36,6 +36,9 @@ def check_png(path: Path) -> tuple[int, int]:
     height = int.from_bytes(blob[20:24], "big")
     if width > MAX_SIDE or height > MAX_SIDE:
         sys.exit(f"ERROR: {path} is {width}x{height}, over the 1024 cap")
+    if (width, height) != (MAX_SIDE, MAX_SIDE):
+        # The gate wants exactly 1024x1024, not merely at most that.
+        sys.exit(f"ERROR: {path} is {width}x{height}, not exactly 1024x1024")
     return width, height
 
 
